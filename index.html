@@ -1526,10 +1526,11 @@ function makeGen(sets,vi){
   const sub=`Made from the tools you have: ${list}.`,mk=x=>({...x,sub});
   return {name:`Your mix ${vi+1}`,title:`Your mix ${vi+1}`,needs,gen:true,fixed:true,sub,v14:mk(v[140]),v12:mk(v[120]),v10:mk(v[100]),rings:v[140].rings,steps:v[140].steps,fill:[]}}
 let genKey=null;
+// Mix designs only when the customer owns two or more sets, and only designs that really use two or more of them.
 function syncGen(){const sets=SETS.map(x=>x.key).filter(k=>owned.has(k)),key=sets.join();if(key===genKey)return;genKey=key;
   for(let i=PATTERNS.length-1;i>=0;i--)if(PATTERNS[i].gen)PATTERNS.splice(i,1);
   const seen=new Set();let n=0;
-  for(let vi=0;vi<3&&sets.length;vi++){const p=makeGen(sets,vi);if(!p)continue;const sig=JSON.stringify(p.v14.rings);if(seen.has(sig))continue;seen.add(sig);n++;p.name=p.title=`Your mix ${n}`;PATTERNS.push(p)}
+  for(let vi=0;vi<3&&sets.length>1;vi++){const p=makeGen(sets,vi);if(!p||p.needs.length<2)continue;const sig=JSON.stringify(p.v14.rings);if(seen.has(sig))continue;seen.add(sig);n++;p.name=p.title=`Your mix ${n}`;PATTERNS.push(p)}
   useStone(stone)}
 function thumb(P){
   // Library thumbnails always show the 12 cm version (14 cm for designs that need it), whatever pebble is picked.
