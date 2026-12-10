@@ -1331,8 +1331,8 @@ const tdef=r=>SETBY[r.tool].tools[r.size-1];
 const len=r=>r.tool==='drop'?printDrop(r.size).L:r.tool==='dot'?DOTS[r.size]:(r.rot?tdef(r).h:tdef(r).w);
 // Stars and moons: paint floods the gap in the middle of each star, so they spread a lot more than other tools.
 const spreadMm=r=>(r.tool==='stars'?(r.size>4?0.45+0.05*len(r):0.3+0.02*len(r)):0.25+0.015*len(r))*spreadK; // stars set: sizes 1-4 are moons, 5-8 stars
-const roundR=r=>r.tool!=='drop'?r.radius-len(r)/2:(r.dir==='out'?r.radius-len(r)/2:r.radius+len(r)/2);
-const tipR=r=>r.tool!=='drop'?r.radius+len(r)/2:(r.dir==='out'?r.radius+len(r)/2:r.radius-len(r)/2);
+const roundR=r=>r.tool!=='drop'?r.radius-len(r)/2:(r.dir!=='in'?r.radius-len(r)/2:r.radius+len(r)/2);
+const tipR=r=>r.tool!=='drop'?r.radius+len(r)/2:(r.dir!=='in'?r.radius+len(r)/2:r.radius-len(r)/2);
 const ang=(r,k)=>r.offset+360*k/r.count;
 const pt=(rad,a)=>{const t=(a-90)*Math.PI/180;return[rad*Math.cos(t),rad*Math.sin(t)]};
 const nearR=r=>r.radius===0?0:Math.max(0,Math.min(roundR(r),tipR(r)));
@@ -1404,8 +1404,8 @@ function ui(){
   if(r.radius===0)pos='Centre of the stone';
   else if(r.tool==='dot')pos=`Dot centre ${r.radius.toFixed(0)} mm from centre`;
   else if(r.tool!=='drop')pos=`Inner end ${roundR(r).toFixed(0)} mm from centre`;
-  else pos=r.dir==='out'?`Round end ${roundR(r).toFixed(0)} mm from centre`:`Tip ${tipR(r).toFixed(0)} mm from centre`;
-  const dirTxt=r.tool==='drop'?`<span class="chip">Points ${r.dir==='out'?'outwards':'inwards'}</span>`:'';
+  else pos=r.dir!=='in'?`Round end ${roundR(r).toFixed(0)} mm from centre`:`Tip ${tipR(r).toFixed(0)} mm from centre`;
+  const dirTxt=r.tool==='drop'?`<span class="chip">Points ${r.dir!=='in'?'outwards':'inwards'}</span>`:'';
   const jg=JIG_ON&&jigInfo(P).level?`<span class="chip jigchip">Jig: ${jigText(r,st)}</span>`:'';
   document.getElementById('facts').innerHTML=`<span class="chip">${toolName(r)}</span><span class="chip">${st.ks.length} ${st.ks.length===1?'stamp':'stamps'}</span>${dirTxt}<span class="chip">${pos}</span><span class="chip"><span class="dot" style="background:${pal.c[r.c]}"></span>${pal.n[r.c]}</span>${jg}`;
   document.getElementById('prev').disabled=step===0;
