@@ -1581,7 +1581,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)
 document.addEventListener('keydown',e=>{if(document.getElementById('v-player').hidden)e.stopImmediatePropagation()},true);
 renderSets();syncJig();loadPattern(0);
 let firstRun=true;try{firstRun=localStorage.getItem('dottela-owned')===null}catch(e){}
-show(firstRun?'tools':'library');
+show('tools'); // always open on My tools
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
